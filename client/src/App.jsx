@@ -977,7 +977,7 @@ export default function App() {
             <div className="ed rv">
               <span className="mono" style={{ color: 'var(--muted)' }}>Education</span>
               <h3>B.Tech, Information Technology</h3>
-              <p>Graduating 2028 · <span className="todo">[add college and CGPA]</span></p>
+              <p>Graduating 2028</p>
 
               <span className="mono" style={{ color: 'var(--muted)' }}>Working style</span>
               <h3>Analytical, product-minded, collaborative</h3>
