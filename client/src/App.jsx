@@ -315,7 +315,7 @@ const PROJ = [
 const EXP = [
   {
     p: '2025',
-    t: '1st Place, Ideation Round — GCET Hackathon',
+    t: '1st Place, Ideation Round, GCET Hackathon',
     o: 'Achievement · Problem solving · Entrepreneurship · Innovation',
     b: [
       'Led the team to first place in the initial ideation phase.',
@@ -895,13 +895,11 @@ export default function App() {
               <section className="hero" id="top">
           <div className="tl">
             <span className="mono">Software Engineer · Backend &amp; AI</span>
-            <h1>Some problems are <span className="em">worth sitting with.</span></h1>
-            <p className="sub">Understanding them is where building begins.</p>
           </div>
           <div className="bt">
             <div>
               <p className="lead">
-                Software engineer focused on backend infrastructure, distributed systems, and AI/ML — building systems that scale without losing their human purpose.
+                Software engineer focused on backend infrastructure, distributed systems, and AI/ML, building systems that scale without losing their human purpose.
               </p>
               <div className="row">
                 <a className="cta" href="#work">Selected work <span>↓</span></a>
@@ -1058,7 +1056,7 @@ export default function App() {
             <div>
               <i>04</i>
               <h3 className="s">Real-world impact</h3>
-              <p>I build software meant to be used, maintained, and improved — not just demonstrated.</p>
+              <p>I build software meant to be used, maintained, and improved, not just demonstrated.</p>
             </div>
           </div>
         </section>
@@ -1163,7 +1161,7 @@ export default function App() {
         <section className="band end" id="contact">
           <div>
             <span className="mono rv">Contact</span>
-            <h2 className="rv">Let's build something <span className="em">real.</span></h2>
+            <h2 className="rv">Open to conversations, collaborations, and new possibilities.</h2>
             <div className="ls rv">
               <a href="mailto:aubaidsaiyed12@gmail.com">aubaidsaiyed12@gmail.com ↗</a>
               <a href={GH} target="_blank" rel="noreferrer">GitHub ↗</a>
