@@ -163,3 +163,167 @@ html[data-mode=dark] .flt button.on{background:rgba(255,255,255,.06)}
 .md{align-items:flex-start!important}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Focus visible states */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+}
+
+/* TODO link placeholders */
+.todo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--todo);
+  border: 1px dashed var(--todo);
+  background: rgba(180, 86, 26, 0.08);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font: 500 13px 'DM Mono', monospace;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.todo-link:hover {
+  background: rgba(180, 86, 26, 0.16);
+  border-color: var(--todo);
+}
+.todo-link:focus-visible {
+  outline: 2px solid var(--todo);
+  outline-offset: 2px;
+}
+
+/* ---------- Retrospectives */
+.retro-home-lines {
+  display: grid;
+  gap: 20px;
+  max-width: 76ch;
+  margin: 6vh 0;
+}
+.retro-line {
+  border-top: 1px solid var(--hm);
+  padding-top: 20px;
+  font: 400 clamp(20px, 2.2vw, 30px)/1.3 'Instrument Serif', Georgia, serif;
+  color: var(--hi);
+}
+.retro-line:last-child {
+  border-bottom: 1px solid var(--hm);
+  padding-bottom: 20px;
+}
+.retro-page {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: calc(110px + env(safe-area-inset-top, 0px)) 4vw 14vh;
+}
+.retro-header h1 {
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 0.95;
+  margin: 12px 0 16px;
+}
+.retro-header .retro-intro {
+  font: 400 clamp(19px, 1.9vw, 26px)/1.4 'Instrument Serif', Georgia, serif;
+  color: var(--muted);
+  max-width: 54ch;
+  margin: 0;
+}
+.retro-entry {
+  border-top: 1px solid var(--line);
+  padding: 40px 0;
+}
+.retro-entry:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.retro-entry-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.retro-entry-hd h2 {
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1.05;
+  margin: 0;
+}
+.retro-tag {
+  font: 500 12px 'DM Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--acc);
+  padding: 4px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+.retro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 36px;
+}
+.retro-part h3 {
+  font: 500 11.5px 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+.retro-part p {
+  margin: 0;
+  color: var(--text);
+  font-size: 15.5px;
+  line-height: 1.6;
+  max-width: 60ch;
+}
+.retro-proof-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.retro-link {
+  color: var(--acc);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 15.5px;
+  transition: opacity 0.2s;
+}
+.retro-link:hover {
+  opacity: 0.78;
+}
+.todo-inline {
+  display: inline-block;
+  color: var(--todo);
+  border: 1px dashed var(--todo);
+  background: rgba(180, 86, 26, 0.08);
+  padding: 1px 7px;
+  border-radius: 5px;
+  font: 500 13px 'DM Mono', monospace;
+}
+.retro-outcome-note {
+  margin-top: 28px;
+  padding: 16px 20px;
+  border-left: 2px solid var(--acc);
+  background: rgba(43, 111, 120, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.retro-outcome-note p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.6;
+}
+.retro-outcome-note strong {
+  color: var(--acc);
+  font: 500 12px 'DM Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 8px;
+}
+@media(max-width: 800px) {
+  .retro-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}

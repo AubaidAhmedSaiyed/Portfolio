@@ -1,4 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { RETROSPECTIVES_DATA } from './data/retrospectives';
+import Retrospectives from './pages/Retrospectives';
 
 /* =========================== ATMOSPHERE HELPERS =========================== */
 function hx(h) {
@@ -674,6 +677,24 @@ export default function App() {
     };
   }, []);
 
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+
+  useEffect(() => {
+    if (isHome) {
+      document.title = 'Aubaid Ahmed Saiyed — Software Engineer';
+    }
+  }, [isHome]);
+
+  useEffect(() => {
+    if (location.hash) {
+      const el = document.querySelector(location.hash);
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 100);
+      }
+    }
+  }, [location.pathname, location.hash]);
+
   // IntersectionObserver for scroll reveals
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -691,7 +712,7 @@ export default function App() {
     document.querySelectorAll('.rv:not(.in)').forEach((e) => io.observe(e));
 
     return () => io.disconnect();
-  }, [filter]);
+  }, [location.pathname, filter]);
 
   // Modal keyboard listeners
   useEffect(() => {
@@ -741,11 +762,17 @@ export default function App() {
 
       {/* ---------- NAVIGATION ---------- */}
       <header className="nav" id="nav">
-        <a className="nm" href="#top">Aubaid Ahmed Saiyed</a>
+        <Link className="nm" to="/">Aubaid Ahmed Saiyed</Link>
         <div className="lk">
-          <a href="#work">Work</a>
-          <a href="#exp">Experience</a>
-          <a href="#contact">Contact</a>
+          <a href={isHome ? '#work' : '/#work'}>Work</a>
+          <a href={isHome ? '#exp' : '/#exp'}>Experience</a>
+          <Link
+            to="/retrospectives"
+            style={!isHome ? { opacity: 1, textDecoration: 'underline' } : undefined}
+          >
+            Retrospectives
+          </Link>
+          <a href={isHome ? '#contact' : '/#contact'}>Contact</a>
           <a href="/Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
           <button
             className="at"
@@ -757,9 +784,13 @@ export default function App() {
         </div>
       </header>
 
-      <main>
-        {/* ---------- HERO ---------- */}
-        <section className="hero" id="top">
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <main>
+              {/* ---------- HERO ---------- */}
+              <section className="hero" id="top">
           <div className="tl">
             <span className="mono">Software Engineer · Backend &amp; AI</span>
             <h1>Some problems are <span className="em">worth sitting with.</span></h1>
@@ -876,6 +907,29 @@ export default function App() {
                 </div>
               );
             })}
+          </div>
+        </section>
+
+        {/* ---------- RETROSPECTIVES ---------- */}
+        <section className="band" id="retrospectives">
+          <span className="mono rv">Retrospectives</span>
+          <h2 className="rv">{RETROSPECTIVES_DATA.homeSection.heading}</h2>
+          <p className="sub rv" style={{ margin: '18px 0 0', maxWidth: '44ch' }}>
+            {RETROSPECTIVES_DATA.homeSection.subtext}
+          </p>
+
+          <div className="retro-home-lines rv">
+            {RETROSPECTIVES_DATA.homeSection.lines.map((line, idx) => (
+              <div key={idx} className="retro-line">
+                {line}
+              </div>
+            ))}
+          </div>
+
+          <div className="rv">
+            <Link to={RETROSPECTIVES_DATA.homeSection.buttonLink} className="cta">
+              {RETROSPECTIVES_DATA.homeSection.buttonText} <span>→</span>
+            </Link>
           </div>
         </section>
 
@@ -1022,6 +1076,10 @@ export default function App() {
           </footer>
         </section>
       </main>
+    }
+  />
+  <Route path="/retrospectives" element={<Retrospectives />} />
+</Routes>
 
       {/* ---------- MODAL SHEET ---------- */}
       <div
