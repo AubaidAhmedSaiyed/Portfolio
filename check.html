@@ -166,12 +166,15 @@ html[data-mode=dark] .flt button.on{background:rgba(255,255,255,.06)}
 .pk .ft2 .nv{display:flex;gap:10px;align-items:center}.pk .ft2 button{border:1px solid var(--line);border-radius:99px;padding:5px 14px;color:var(--text);transition:.2s}.pk .ft2 button:hover{border-color:var(--text)}
 .pk .nw{color:var(--todo)}.pk .mono.nw{font-size:10.5px}
 @media(max-width:800px){.pk .c2{grid-template-columns:1fr}.sheet.pk{padding:20px}.md{align-items:flex-start!important}}
+.retro-home-lines{display:grid;gap:20px;max-width:76ch;margin:6vh 0}
+.retro-line{border-top:1px solid var(--hm);padding-top:20px;font:400 clamp(20px,2.2vw,30px)/1.3 'Instrument Serif',Georgia,serif;color:var(--hi)}
+.retro-line:last-child{border-bottom:1px solid var(--hm);padding-bottom:20px}
 </style>
 </head>
 <body>
 <div id="atm"><canvas id="sk"></canvas><canvas id="cl" class="cl"></canvas><canvas id="fr"></canvas><canvas id="md_"></canvas><canvas id="nr"></canvas><canvas id="fa"></canvas><canvas id="fb"></canvas><div class="scrim"></div><div class="vig"></div></div>
 <div class="grain"></div>
-<header class="nav" id="nav"><a class="nm" href="#top">Aubaid Ahmed Saiyed</a><div class="lk"><a href="#work">Work</a><a href="#exp">Experience</a><a href="#contact">Contact</a><a href="https://aubaidahmedportfolio.vercel.app/Resume.pdf" target="_blank">Resume</a><button class="at" id="at">Atmosphere: Auto</button></div></header>
+<header class="nav" id="nav"><a class="nm" href="#top">Aubaid Ahmed Saiyed</a><div class="lk"><a href="#work">Work</a><a href="#exp">Experience</a><a href="/retrospectives">Retrospectives</a><a href="#contact">Contact</a><a href="https://aubaidahmedportfolio.vercel.app/Resume.pdf" target="_blank">Resume</a><button class="at" id="at">Atmosphere: Auto</button></div></header>
 
 <main>
 <section class="hero" id="top"><div class="tl"><span class="mono">Software Engineer · Backend &amp; AI</span><h1>Some problems are <span class="em">worth sitting with.</span></h1><p class="sub">Understanding them is where building begins.</p></div>
@@ -184,6 +187,8 @@ html[data-mode=dark] .flt button.on{background:rgba(255,255,255,.06)}
 <section class="veil" id="work"><div class="sh rv"><div><span class="mono">Selected work</span><h2>Projects</h2></div><div class="flt" id="flt"></div></div>
 <div class="fig v rv"><div><b>83%</b><span>forecast accuracy in Vector AI</span></div><div><b>1,495+</b><span>dependency edges mapped in StackLens</span></div><div><b>1st</b><span>place, GCET Hackathon ideation round, 2025</span></div></div>
 <div class="ix" id="ix"></div></section>
+
+<section class="band" id="retrospectives"><span class="mono rv">Retrospectives</span><h2 class="rv">Retrospectives</h2><p class="sub rv" style="margin:18px 0 0;max-width:44ch">What went wrong in my projects, what I learned, and what I do differently now.</p><div class="retro-home-lines rv"><div class="retro-line">A metric that exports a fake 0 is worse than no metric. (NodeDB code review)</div><div class="retro-line">Top 15 of 78, not Top 5. We built a strong model and told the story badly. (Harborline)</div></div><div class="rv"><a href="/retrospectives" class="cta">Read all retrospectives <span>→</span></a></div></section>
 
 <section class="band" id="how"><span class="mono rv">Product thinking</span><h2 class="rv">I start with the problem, not the stack.</h2>
 <div class="how four rv"><div><i>01</i><h3 class="s">Problem-first thinking</h3><p>I start with the problem, not the stack. Understanding users shapes every technical decision.</p></div><div><i>02</i><h3 class="s">Feature prioritization</h3><p>I ship what matters first, balancing impact, effort, and what the product actually needs next.</p></div><div><i>03</i><h3 class="s">Engineering + product</h3><p>Clean APIs and solid architecture only matter when they support outcomes people care about.</p></div><div><i>04</i><h3 class="s">Real-world impact</h3><p>I build software meant to be used, maintained, and improved — not just demonstrated.</p></div></div></section>
