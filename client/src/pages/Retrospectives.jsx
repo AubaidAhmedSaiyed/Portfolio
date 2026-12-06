@@ -2,26 +2,11 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { RETROSPECTIVES_DATA } from '../data/retrospectives';
 
-function renderTextWithTodos(text) {
-  if (typeof text !== 'string') return text;
-  const parts = text.split(/(\[[^\]]+\])/g);
-  return parts.map((part, idx) => {
-    if (part.startsWith('[') && part.endsWith(']')) {
-      return (
-        <span key={idx} className="todo-inline">
-          TODO: {part}
-        </span>
-      );
-    }
-    return part;
-  });
-}
-
 function renderProofItem(item, idx) {
   if (typeof item === 'string') {
     return (
-      <span key={idx} className="todo-link">
-        TODO: {item}
+      <span key={idx} className="retro-proof-note">
+        {item}
       </span>
     );
   }
@@ -38,11 +23,7 @@ function renderProofItem(item, idx) {
       </a>
     );
   }
-  return (
-    <span key={idx} className="todo-link">
-      TODO: {item?.label || ''}
-    </span>
-  );
+  return null;
 }
 
 export default function Retrospectives() {
@@ -94,17 +75,17 @@ export default function Retrospectives() {
               <div className="retro-grid">
                 <div className="retro-part">
                   <h3>What happened</h3>
-                  <p>{renderTextWithTodos(entry.whatHappened)}</p>
+                  <p>{entry.whatHappened}</p>
                 </div>
 
                 <div className="retro-part">
                   <h3>What I got wrong</h3>
-                  <p>{renderTextWithTodos(entry.whatIGotWrong)}</p>
+                  <p>{entry.whatIGotWrong}</p>
                 </div>
 
                 <div className="retro-part">
                   <h3>What I do now</h3>
-                  <p>{renderTextWithTodos(entry.whatIDoNow)}</p>
+                  <p>{entry.whatIDoNow}</p>
                 </div>
 
                 <div className="retro-part">
@@ -119,7 +100,7 @@ export default function Retrospectives() {
                 <div className="retro-outcome-note">
                   <p>
                     <strong>Outcome note:</strong>{' '}
-                    {renderTextWithTodos(entry.outcomeNote)}
+                    {entry.outcomeNote}
                   </p>
                 </div>
               )}

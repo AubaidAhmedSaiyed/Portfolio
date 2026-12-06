@@ -170,29 +170,6 @@ a:focus-visible, button:focus-visible {
   outline-offset: 3px;
 }
 
-/* TODO link placeholders */
-.todo-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--todo);
-  border: 1px dashed var(--todo);
-  background: rgba(180, 86, 26, 0.08);
-  padding: 4px 10px;
-  border-radius: 6px;
-  font: 500 13px 'DM Mono', monospace;
-  text-decoration: none;
-  transition: background 0.2s, border-color 0.2s;
-}
-.todo-link:hover {
-  background: rgba(180, 86, 26, 0.16);
-  border-color: var(--todo);
-}
-.todo-link:focus-visible {
-  outline: 2px solid var(--todo);
-  outline-offset: 2px;
-}
-
 /* ---------- Retrospectives */
 .retro-home-lines {
   display: grid;
@@ -292,14 +269,9 @@ a:focus-visible, button:focus-visible {
 .retro-link:hover {
   opacity: 0.78;
 }
-.todo-inline {
-  display: inline-block;
-  color: var(--todo);
-  border: 1px dashed var(--todo);
-  background: rgba(180, 86, 26, 0.08);
-  padding: 1px 7px;
-  border-radius: 5px;
-  font: 500 13px 'DM Mono', monospace;
+.retro-proof-note {
+  color: var(--muted);
+  font-size: 15.5px;
 }
 .retro-outcome-note {
   margin-top: 28px;

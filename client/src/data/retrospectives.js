@@ -63,14 +63,14 @@ export const RETROSPECTIVES_DATA = {
       whatIGotWrong: 'The UI worked, but it didn\'t make a strong first impression. A judge sees the first screen for a few seconds before reading anything, and ours didn\'t say "serious tool for ports."',
       whatIDoNow: 'I decide what the first screen must communicate before building the rest, and I reserve time for UI polish instead of treating it as leftover work.',
       proof: [
-        '[link to a 2-minute redo demo or a before/after screenshot, once you make one]'
+        'Coming soon.'
       ]
     },
     {
       id: 'heed-opportunity',
       title: 'A real problem is not the same as a real opportunity',
       tag: 'Startup, product thinking',
-      whatHappened: "I built HEED, a runtime enforcement layer for AI agents. A gateway intercepts each agent action, a policy engine decides to allow, block or ask for approval, and every decision is logged. It reached [exact stage] at InnoTech and went through the MakerFest'27 evaluation.",
+      whatHappened: "I built HEED, a runtime enforcement layer for AI agents. A gateway intercepts each agent action, a policy engine decides to allow, block or ask for approval, and every decision is logged. It went through InnoTech and the MakerFest'27 evaluation.",
       whatIGotWrong: "I got attached to the idea and kept building. The evaluators' questions showed that several companies already work on agent security, and I hadn't shown what made HEED different or which customer needed it.",
       whatIDoNow: 'I test assumptions before building more. I talk to potential users, run small experiments, and change direction when the evidence says so. I treat tough questions as more useful than praise.',
       proof: [
