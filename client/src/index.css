@@ -12,11 +12,11 @@ h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;margin:0;l
 /* ---------- atmosphere */
 #atm{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b1522}
 #atm canvas,#atm img{position:absolute;left:0;top:0;width:100%;height:100%}
-#atm .cl{width:200%;animation:cd 360s linear infinite;filter:blur(1.5px)}
+#atm .cl{width:200%;animation:cd 360s linear infinite;filter:blur(1.2px)}
 #atm #fr{transform-origin:center bottom;animation:fd 110s ease-in-out infinite alternate}
 @keyframes cd{to{transform:translateX(-50%)}}
 @keyframes fd{0%{transform:translate3d(0,0,0) scale(1.02)}100%{transform:translate3d(-1.2%,0,0) scale(1.02)}}
-#fa{filter:blur(8px);opacity:.92}#fb{filter:blur(11px);opacity:.88}
+#fa{filter:blur(0px);opacity:.96}#fb{filter:blur(1.2px);opacity:.9}
 #bgph{object-fit:cover;display:none;filter:saturate(.95) contrast(1.04)}
 .scrim{position:absolute;inset:0;background:radial-gradient(85% 75% at 24% 30%,var(--sc,rgba(0,0,0,0)),transparent 78%),linear-gradient(180deg,var(--sc-top,rgba(0,0,0,0)) 0%,transparent 36%)}
 .vig{position:absolute;inset:0;background:radial-gradient(125% 105% at 50% 45%,transparent 58%,var(--vig,rgba(5,10,14,.22)))}

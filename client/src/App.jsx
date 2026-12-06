@@ -27,11 +27,11 @@ function lum(c) {
 }
 
 const PAL = {
-  night: { t: '#060c18', m: '#13263f', b: '#2b4660', n: 1, sx: 0.78, sy: 0.2, sc: '#dfe6f5', gl: 0.25, r: ['#17283c', '#111f31', '#0b1623', '#070e18'], hz: '#2b4660', cc: '#6f86a8', ca: 0.16, fo: '#04080a' },
-  dawn: { t: '#5f7ea6', m: '#e1b3a2', b: '#ffd6a6', n: 0, sx: 0.2, sy: 0.64, sc: '#fff1c9', gl: 0.9, r: ['#8e9bb8', '#6f7f9e', '#51627f', '#364560'], hz: '#f7cfae', cc: '#ffe0c8', ca: 0.5, fo: '#0d1710' },
-  day: { t: '#5a95cd', m: '#aecdea', b: '#eef1e8', n: 0, sx: 0.78, sy: 0.16, sc: '#fffbe8', gl: 0.55, r: ['#9db8cc', '#7a9bb0', '#58798f', '#3c5a6e'], hz: '#e9eee6', cc: '#ffffff', ca: 0.78, fo: '#10200f' },
-  golden: { t: '#5e7da6', m: '#eebc95', b: '#ffd08a', n: 0, sx: 0.72, sy: 0.58, sc: '#fff0c2', gl: 1, r: ['#a6a7b8', '#8a8ea6', '#5e6685', '#3b425e'], hz: '#ffd9a8', cc: '#ffe3c4', ca: 0.62, fo: '#12150d' },
-  dusk: { t: '#262f55', m: '#7a5d80', b: '#e6a085', n: 0.35, sx: 0.3, sy: 0.68, sc: '#ffd7b0', gl: 0.55, r: ['#6c5f7f', '#4b4466', '#2f2c48', '#1b1a30'], hz: '#c98a86', cc: '#d8a6a0', ca: 0.4, fo: '#070809' }
+  night: { t: '#08151a', m: '#122b30', b: '#234644', n: 1, sx: 0.78, sy: 0.2, sc: '#dfe6f5', gl: 0.25, r: ['#1b3838', '#142c2b', '#0d201e', '#081413'], hz: '#284a45', cc: '#4c706b', ca: 0.35, fo: '#07140d', gr: '#2a4d35' },
+  dawn: { t: '#1a423c', m: '#3c6e60', b: '#e7dc9a', n: 0, sx: 0.24, sy: 0.66, sc: '#f7efb6', gl: 0.85, r: ['#6b9a53', '#497846', '#2a5635', '#153422'], hz: '#efe4a4', cc: '#f2e8ab', ca: 0.86, fo: '#0f281a', gr: '#74a854' },
+  day: { t: '#1f4c44', m: '#4b806d', b: '#efe7a8', n: 0, sx: 0.72, sy: 0.58, sc: '#f8f2be', gl: 0.72, r: ['#72a152', '#4c7e47', '#2b5936', '#153623'], hz: '#f3eba9', cc: '#f5eeb3', ca: 0.9, fo: '#102b1c', gr: '#7cb058' },
+  golden: { t: '#1b443c', m: '#447664', b: '#e3d58e', n: 0, sx: 0.62, sy: 0.68, sc: '#faefb2', gl: 0.95, r: ['#588244', '#3d6639', '#254a2d', '#112c1d'], hz: '#ded392', cc: '#f4e9a6', ca: 0.88, fo: '#0e2618', gr: '#6b9a4c' },
+  dusk: { t: '#132c2d', m: '#2c534f', b: '#c4b87e', n: 0.35, sx: 0.32, sy: 0.68, sc: '#f0df9c', gl: 0.55, r: ['#466c48', '#2d4d38', '#1b3428', '#0e1f19'], hz: '#8fa478', cc: '#cfc792', ca: 0.65, fo: '#091a11', gr: '#4d7849' }
 };
 
 const KF = [
@@ -477,40 +477,57 @@ export default function App() {
       });
     }
 
-    // Clouds
-    const cw = Math.ceil((W * 2) / 4);
-    const ch = Math.ceil((Hh * 0.55) / 4);
+    // Painted cel-shaded clouds with smooth painterly band transitions
+    const cw = Math.ceil((W * 2) / 3);
+    const ch = Math.ceil((Hh * 0.62) / 3);
     const oc = document.createElement('canvas');
     oc.width = cw;
     oc.height = ch;
     const ox = oc.getContext('2d');
     const im = ox.createImageData(cw, ch);
-    const cc = hx(P.cc);
-    const sh = hx(mc(P.cc, P.m, 0.55));
+    const lit = hx(P.cc);
+    const mid = hx(mc(P.m, P.cc, 0.36));
+    const deep = hx(mc(P.t, P.m, 0.45));
+    const band = (v, edge, w) => sm(Math.max(0, Math.min(1, (v - edge) / w)));
     for (let j = 0; j < ch; j++) {
+      const yn = j / ch;
       for (let i = 0; i < cw; i++) {
-        const d = f2(i * 0.012, j * 0.05, 17);
-        let v = Math.max(0, Math.min(1, (d - 0.5) / 0.26));
-        v = sm(v);
-        const wv = Math.sin((j / ch) * Math.PI);
-        v *= wv * (0.5 + 0.5 * f2(i * 0.004, j * 0.03, 31));
-        const u = Math.min(1, f2(i * 0.02, j * 0.08, 41) * 1.3);
+        const d = f2(i * 0.007 + yn * 0.85, j * 0.032, 17);
+        const w = Math.sin(yn * Math.PI);
+        const raw = d * (0.66 + 0.34 * w) + (1 - yn) * 0.12;
+        const aLit = band(raw, 0.43, 0.04) * Math.min(1, Math.max(0, (yn - 0.18) * 1.7));
+        const aMid = band(raw, 0.54, 0.04);
+        const aDeep = band(raw, 0.66, 0.045);
+        // Composite lit -> mid -> deep smoothly
+        let r = lit[0], g0 = lit[1], b0 = lit[2], a = aLit * 0.72;
+        if (aMid > 0) {
+          r = r + (mid[0] - r) * aMid;
+          g0 = g0 + (mid[1] - g0) * aMid;
+          b0 = b0 + (mid[2] - b0) * aMid;
+          a = Math.max(a, aMid * 0.82);
+        }
+        if (aDeep > 0) {
+          r = r + (deep[0] - r) * aDeep;
+          g0 = g0 + (deep[1] - g0) * aDeep;
+          b0 = b0 + (deep[2] - b0) * aDeep;
+          a = Math.max(a, aDeep * 0.92);
+        }
         const p = (j * cw + i) * 4;
-        im.data[p] = cc[0] + (sh[0] - cc[0]) * u * 0.7;
-        im.data[p + 1] = cc[1] + (sh[1] - cc[1]) * u * 0.7;
-        im.data[p + 2] = cc[2] + (sh[2] - cc[2]) * u * 0.7;
-        im.data[p + 3] = 255 * v * P.ca;
+        im.data[p] = r;
+        im.data[p + 1] = g0;
+        im.data[p + 2] = b0;
+        im.data[p + 3] = Math.round(255 * a * P.ca);
       }
     }
     ox.putImageData(im, 0, 0);
-    x = size('cl', cw * 4, ch * 4);
+    x = size('cl', cw * 3, ch * 3);
     if (x) {
       x.imageSmoothingQuality = 'high';
-      x.drawImage(oc, 0, 0, cw * 4, ch * 4);
+      x.drawImage(oc, 0, 0, cw * 3, ch * 3);
       const clEl = document.getElementById('cl');
       if (clEl) {
-        clEl.style.height = ch * 4 + 'px';
-        clEl.style.top = '4%';
+        clEl.style.height = ch * 3 + 'px';
+        clEl.style.top = '0%';
       }
     }
 
@@ -606,120 +623,98 @@ export default function App() {
       });
     };
 
-    drawRidge('fr', [[0.58, 0.17, 0, 0.0014, 1, 0.72], [0.65, 0.2, 1, 0.0020, 2, 0.58]], 0.36);
-    drawRidge('md_', [[0.73, 0.19, 1, 0.0026, 5, 0.36], [0.80, 0.18, 2, 0.0031, 3, 0.24]], 0.14);
-    drawRidge('nr', [[0.91, 0.16, 3, 0.0042, 4, 0.08]], 0);
+    drawRidge('fr', [[0.67, 0.14, 0, 0.0014, 1, 0.72], [0.73, 0.16, 1, 0.0020, 2, 0.58]], 0.36);
+    drawRidge('md_', [[0.8, 0.15, 1, 0.0026, 5, 0.36], [0.85, 0.14, 2, 0.0031, 3, 0.24]], 0.14);
+    drawRidge('nr', [[0.92, 0.13, 3, 0.0042, 4, 0.08]], 0);
 
-    // Layered Foliage (far hazy -> mid -> near), confined to outer edges & gradient-masked away from text-safe zone
-    const drawLeafCluster = (cx, ox0, oy, a0, a1, n, len, col, seed, alphaScale) => {
-      const r = (k) => H(k, seed, 7);
-      for (let k = 0; k < n; k++) {
-        const a = a0 + (a1 - a0) * r(k);
-        const L = len * (0.52 + 0.68 * r(k + 50));
-        const w = L * (0.065 + 0.055 * r(k + 90));
-        cx.save();
-        cx.translate(ox0, oy);
-        cx.rotate(a);
-        cx.beginPath();
-        cx.moveTo(0, 0);
-        cx.bezierCurveTo(L * 0.3, -w * 2, L * 0.7, -w * 1.4, L, 0);
-        cx.bezierCurveTo(L * 0.7, w * 1.4, L * 0.3, w * 2, 0, 0);
-        const gr = cx.createLinearGradient(0, 0, L, 0);
-        gr.addColorStop(0, col);
-        gr.addColorStop(1, mc(col, hz, 0.24));
-        cx.fillStyle = gr;
-        cx.globalAlpha = (0.55 + 0.35 * r(k + 20)) * alphaScale;
-        cx.fill();
-        cx.restore();
-      }
-    };
-
-    const farFo = mc(P.fo, mc(hz, P.m, 0.45), 0.52);
-    const midFo = mc(P.fo, hz, 0.24);
-    const nearFo = P.fo;
+    // Wind-swept sunlit grass meadow (#fa) + distant right-edge grass silhouette (#fb)
     const isNarrow = W < 640;
-    const L1 = Math.min(W, Hh * 1.15) * (isNarrow ? 0.32 : 0.38);
-
-    // Left foliage: bottom-left & far-left edge only, below and outside the headline/subline
+    const meadowTop = Math.max(Hh * 0.76, heroSafeBottom + 24);
     const faCtx = size('fa', W, Hh);
     if (faCtx) {
-      const leftY = Math.max(Hh * 0.96, heroSafeBottom + L1 * 0.42);
-      const blOriginY = Math.min(Hh * 1.05, leftY);
-      // Far hazy, mid, near layers
-      drawLeafCluster(faCtx, -W * 0.02, blOriginY, -1.25, -0.18, 16, L1 * 0.78, farFo, 11, 0.55);
-      drawLeafCluster(faCtx, -W * 0.02, blOriginY + Hh * 0.02, -1.35, -0.22, 18, L1 * 0.9, midFo, 13, 0.75);
-      drawLeafCluster(faCtx, -W * 0.03, Hh * 1.04, -1.42, -0.28, 20, L1, nearFo, 3, 0.92);
+      // Sunlit meadow base gradient
+      const mg = faCtx.createLinearGradient(0, meadowTop, 0, Hh);
+      mg.addColorStop(0, P.gr || P.r[0]);
+      mg.addColorStop(0.28, P.r[1]);
+      mg.addColorStop(0.68, P.r[2]);
+      mg.addColorStop(1, P.fo);
+      faCtx.fillStyle = mg;
+      faCtx.fillRect(0, meadowTop, W, Hh - meadowTop);
 
-      // Soft gradient mask dissolving foliage before it reaches the text-safe zone
+      // Sunlit grass highlight band near horizon
+      const hg = faCtx.createLinearGradient(0, meadowTop, 0, meadowTop + Hh * 0.07);
+      hg.addColorStop(0, `rgba(${hx(P.hz)},0.38)`);
+      hg.addColorStop(1, `rgba(${hx(P.hz)},0)`);
+      faCtx.fillStyle = hg;
+      faCtx.fillRect(0, meadowTop, W, Hh * 0.07);
+
+      // Tapered wind-swept curved grass blades in 3 depth layers
+      const drawTaperedBlades = (count, yStart, yEnd, minH, maxH, col, seed, baseW) => {
+        faCtx.fillStyle = col;
+        for (let k = 0; k < count; k++) {
+          const rx = H(k, seed, 3);
+          const ry = H(k, seed, 11);
+          const rh = H(k, seed, 19);
+          const bx = rx * W;
+          const by = yStart + ry * (yEnd - yStart);
+          const bh = minH + rh * (maxH - minH);
+          const lean = bh * (0.28 + 0.32 * H(k, seed, 29));
+          const tipX = bx + lean;
+          const tipY = by - bh;
+          faCtx.beginPath();
+          faCtx.moveTo(bx - baseW, by);
+          faCtx.quadraticCurveTo(bx + lean * 0.42, by - bh * 0.55, tipX, tipY);
+          faCtx.quadraticCurveTo(bx + lean * 0.48 + baseW * 0.6, by - bh * 0.5, bx + baseW, by);
+          faCtx.closePath();
+          faCtx.fill();
+        }
+      };
+
+      const bladeScale = isNarrow ? 0.55 : 1;
+      drawTaperedBlades(Math.round(520 * bladeScale), meadowTop + 10, Hh * 0.9, 14, 34, P.gr || P.r[0], 7, 1.4);
+      drawTaperedBlades(Math.round(580 * bladeScale), Hh * 0.81, Hh * 0.97, 24, 52, P.r[2], 13, 1.9);
+      drawTaperedBlades(Math.round(620 * bladeScale), Hh * 0.89, Hh + 18, 32, 74, P.fo, 23, 2.5);
+
+      // Soft gradient fade above meadowTop so there's no hard horizon seam
       faCtx.save();
       faCtx.globalCompositeOperation = 'destination-out';
-      // 1) Fade out upward toward heroSafeBottom (and clear the entire upper text-safe zone)
-      const fadeTop = Math.max(0, heroSafeBottom - 16);
-      const fadeBot = Math.min(Hh, heroSafeBottom + (isNarrow ? 90 : 140));
+      const fadeTop = Math.max(0, meadowTop - 44);
+      const fadeBot = Math.min(Hh, meadowTop + 42);
       const upMask = faCtx.createLinearGradient(0, fadeTop, 0, fadeBot);
       upMask.addColorStop(0, 'rgba(0,0,0,1)');
-      upMask.addColorStop(0.55, 'rgba(0,0,0,0.85)');
       upMask.addColorStop(1, 'rgba(0,0,0,0)');
       faCtx.fillStyle = upMask;
       faCtx.fillRect(0, 0, W, fadeBot);
-      // 2) Fade out any stray tips near the far-left edge of text
-      if (heroSafeLeft > 0) {
-        const leftMask = faCtx.createLinearGradient(0, 0, heroSafeLeft + 90, 0);
-        leftMask.addColorStop(0, 'rgba(0,0,0,0)');
-        leftMask.addColorStop(0.5, 'rgba(0,0,0,0.65)');
-        leftMask.addColorStop(1, 'rgba(0,0,0,1)');
-        faCtx.fillStyle = leftMask;
-        faCtx.fillRect(0, 0, heroSafeLeft + 90, Math.min(Hh, heroSafeBottom + 40));
-      }
       faCtx.restore();
     }
 
-    // Right foliage: upper-right & right edge only, clear of the nav and Atmosphere toggle
     const fbCtx = size('fb', W, Hh);
     if (fbCtx) {
-      const rightAnchorY = Math.max(navSafeBottom + (isNarrow ? 54 : 76), Hh * 0.24);
-      const R1 = Math.min(W, Hh * 1.15) * (isNarrow ? 0.28 : 0.34);
-      drawLeafCluster(fbCtx, W * 1.02, rightAnchorY, 2.05, 3.1, 14, R1 * 0.78, farFo, 19, 0.55);
-      drawLeafCluster(fbCtx, W * 1.02, rightAnchorY + Hh * 0.03, 1.95, 3.05, 16, R1 * 0.9, midFo, 23, 0.75);
-      drawLeafCluster(fbCtx, W * 1.03, rightAnchorY + Hh * 0.05, 1.88, 2.98, 18, R1, nearFo, 9, 0.9);
-
-      // Soft gradient mask dissolving foliage before it reaches nav+32px or hero text-safe zone
-      fbCtx.save();
-      fbCtx.globalCompositeOperation = 'destination-out';
-      // 1) Clear nav + 32px padding at top with soft fade below navSafeBottom
-      const navFadeEnd = Math.min(Hh, navSafeBottom + (isNarrow ? 65 : 95));
-      const navMask = fbCtx.createLinearGradient(0, navSafeBottom, 0, navFadeEnd);
-      navMask.addColorStop(0, 'rgba(0,0,0,1)');
-      navMask.addColorStop(0.5, 'rgba(0,0,0,0.75)');
-      navMask.addColorStop(1, 'rgba(0,0,0,0)');
-      fbCtx.fillStyle = navMask;
-      fbCtx.fillRect(0, 0, W, navFadeEnd);
-      fbCtx.fillStyle = 'rgba(0,0,0,1)';
-      fbCtx.fillRect(0, 0, W, navSafeBottom);
-
-      // 2) Fade out horizontally before reaching heroSafeRight (on desktop/tablet)
-      if (!isNarrow && heroSafeRight < W) {
-        const horizStart = Math.max(0, heroSafeRight - 20);
-        const horizEnd = Math.min(W, heroSafeRight + 130);
-        const sideMask = fbCtx.createLinearGradient(horizStart, 0, horizEnd, 0);
-        sideMask.addColorStop(0, 'rgba(0,0,0,1)');
-        sideMask.addColorStop(0.6, 'rgba(0,0,0,0.7)');
-        sideMask.addColorStop(1, 'rgba(0,0,0,0)');
-        fbCtx.fillStyle = sideMask;
-        fbCtx.fillRect(0, 0, horizEnd, Hh);
+      fbCtx.fillStyle = P.fo;
+      for (let k = 0; k < (isNarrow ? 60 : 120); k++) {
+        const bx = W * (0.76 + 0.26 * H(k, 31, 5));
+        const by = Hh * (0.91 + 0.13 * H(k, 31, 9));
+        const bh = 38 + 64 * H(k, 31, 13);
+        const lean = bh * (0.3 + 0.25 * H(k, 31, 17));
+        const w = 2.2;
+        fbCtx.beginPath();
+        fbCtx.moveTo(bx - w, by);
+        fbCtx.quadraticCurveTo(bx + lean * 0.4, by - bh * 0.55, bx + lean, by - bh);
+        fbCtx.quadraticCurveTo(bx + lean * 0.48 + w * 0.6, by - bh * 0.5, bx + w, by);
+        fbCtx.closePath();
+        fbCtx.fill();
       }
-      fbCtx.restore();
     }
 
     // CSS variables & data-mode
     const docEl = document.documentElement;
     docEl.style.setProperty('--hi', dark ? '#f4efe6' : '#1c2326');
-    docEl.style.setProperty('--hm', dark ? 'rgba(244,239,230,.75)' : 'rgba(28,35,38,.72)');
+    docEl.style.setProperty('--hm', dark ? 'rgba(244,239,230,.82)' : 'rgba(28,35,38,.72)');
     docEl.style.setProperty('--em', dark ? '#f3c98a' : '#8f5418');
     docEl.style.setProperty('--sun2', dark ? '#16202a' : '#f6f2ea');
-    docEl.style.setProperty('--sc', dark ? 'rgba(8,12,22,.54)' : 'rgba(248,244,236,.58)');
-    docEl.style.setProperty('--sc-top', dark ? 'rgba(6,12,24,.36)' : 'rgba(246,244,240,.62)');
-    docEl.style.setProperty('--vig', dark ? 'rgba(5,10,14,.36)' : 'rgba(18,24,30,.08)');
+    docEl.style.setProperty('--sc', dark ? 'rgba(8,22,20,.78)' : 'rgba(248,244,236,.58)');
+    docEl.style.setProperty('--sc-top', dark ? 'rgba(8,22,22,.44)' : 'rgba(246,244,240,.62)');
+    docEl.style.setProperty('--vig', dark ? 'rgba(5,14,13,.38)' : 'rgba(18,24,30,.08)');
     docEl.dataset.mode = (P.n > 0.45 || lum(P.m) < 0.32) ? 'dark' : 'light';
     document.body.style.background = P.b;
 
