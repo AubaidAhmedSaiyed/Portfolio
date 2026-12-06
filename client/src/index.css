@@ -61,7 +61,9 @@ h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;margin:0;l
 .how div{border-top:1px solid var(--hm);padding-top:18px}.how i{display:block;font:400 18px 'DM Mono',monospace;color:var(--hm);margin-bottom:34px}
 .how h3{font-size:clamp(28px,3vw,44px);line-height:1.05;margin-bottom:12px}.how p{margin:0;color:var(--hm);max-width:32ch}
 .em{color:var(--em)}
-.stmt{font-size:clamp(26px,3.3vw,54px)!important;line-height:1.14!important;max-width:34ch!important}
+#about{text-align:center}
+#about .how{text-align:left}
+.stmt{font-size:clamp(20px,2vw,28px)!important;line-height:1.5!important;max-width:56ch!important;margin-inline:auto!important;text-align:center}
 .how.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .how h3.s{font-size:clamp(24px,2.3vw,34px)}
 .one{font:400 clamp(26px,3vw,46px)/1.1 'Instrument Serif',serif;margin-top:9vh;color:var(--hi)}
@@ -106,10 +108,10 @@ html[data-mode=dark] .flt button.on{background:rgba(255,255,255,.06)}
 .ed .exp-list li{font:500 13.5px Inter,sans-serif;color:var(--text);display:flex;align-items:center;gap:8px}
 .ed .exp-list li::before{content:"→";color:var(--acc);font-weight:700}
 /* contact */
-.end{padding:22vh 4vw 6vh;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between}
-.end h2{font-size:clamp(46px,8.4vw,150px);line-height:.94;max-width:12ch}
-.end .ls{display:flex;gap:18px 34px;flex-wrap:wrap;margin-top:7vh}.end .ls a{font:400 clamp(24px,2.6vw,38px)/1.1 'Instrument Serif',serif;text-decoration:none;border-bottom:1px solid var(--hm);padding-bottom:4px;transition:.3s}.end .ls a:hover{border-color:var(--hi);padding-bottom:8px}
-.end footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--hm);font-size:13px;margin-top:12vh}
+.end{padding:22vh 4vw 6vh;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
+.end h2{font-size:clamp(26px,3vw,42px);line-height:1.25;max-width:36ch;margin-inline:auto}
+.end .ls{display:flex;gap:18px 34px;flex-wrap:wrap;justify-content:center;margin-top:7vh}.end .ls a{font:400 clamp(22px,2.3vw,34px)/1.1 'Instrument Serif',serif;text-decoration:none;border-bottom:1px solid var(--hm);padding-bottom:4px;transition:.3s}.end .ls a:hover{border-color:var(--hi);padding-bottom:8px}
+.end footer{width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--hm);font-size:13px;margin-top:12vh}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s,transform 1.1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 /* ---------- modal */
