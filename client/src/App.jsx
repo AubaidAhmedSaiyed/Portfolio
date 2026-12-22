@@ -943,8 +943,9 @@ export default function App() {
           <p className="one rv">Curious by nature. Consistent by choice.</p>
         </section>
 
-        {/* ---------- SELECTED WORK / PROJECTS ---------- */}
-        <section className="veil" id="work">
+        <div className="veil">
+          {/* ---------- SELECTED WORK / PROJECTS ---------- */}
+          <section id="work">
           <div className="sh rv">
             <div>
               <span className="mono">Selected work</span>
@@ -1005,6 +1006,106 @@ export default function App() {
           </div>
         </section>
 
+        {/* ---------- SKILLS & TECHNICAL COURSEWORK ---------- */}
+        <section id="skills" style={{ marginTop: '12vh' }}>
+          <div className="two" style={{ marginTop: 0 }}>
+            <div className="rv">
+              <div className="sh" style={{ marginBottom: '3vh' }}>
+                <div>
+                  <span className="mono">Skills &amp; technical coursework</span>
+                  <h2 style={{ fontSize: 'clamp(36px,4.4vw,64px)' }}>What I work with</h2>
+                </div>
+              </div>
+              <div className="sk" id="sk2">
+                {SK.map(([cat, items], idx) => (
+                  <div key={idx}>
+                    <span className="mono">{cat}</span>
+                    <p>{items}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="ed rv">
+              <span className="mono" style={{ color: 'var(--muted)' }}>Education</span>
+              <h3>B.Tech, Information Technology</h3>
+              <p>Graduating 2028</p>
+
+              <span className="mono" style={{ color: 'var(--muted)' }}>Working style</span>
+              <h3>Analytical, product-minded, collaborative</h3>
+              <div className="chips">
+                <span>Analytical</span>
+                <span>Product Thinking</span>
+                <span>Data-driven</span>
+                <span>Collaborative</span>
+                <span>Detail-oriented</span>
+              </div>
+
+              <span className="mono" style={{ color: 'var(--muted)' }}>Currently exploring</span>
+              <h3>Systems that scale</h3>
+              <ul className="exp-list">
+                <li>Backend Infrastructure</li>
+                <li>AI / ML Inference</li>
+                <li>Distributed Systems</li>
+                <li>System Design</li>
+                <li>Cloud &amp; DevOps Basics</li>
+                <li>High Availability Services</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- EXPERIENCE & ACHIEVEMENTS ---------- */}
+        <section id="exp" style={{ marginTop: '14vh' }}>
+          <div className="sh rv">
+            <div>
+              <span className="mono">Experience &amp; achievements</span>
+              <h2>Where I've built things</h2>
+            </div>
+          </div>
+
+          <div id="ex">
+            {EXP.map((e, index) => (
+              <div key={index} className="ex rv">
+                <div className="pd">{e.p}</div>
+                <div>
+                  <h3>{e.t}</h3>
+                  <div className="og">{e.o}</div>
+                  <ul>
+                    {e.b.map((x, bIdx) => (
+                      <li key={bIdx}>{x}</li>
+                    ))}
+                  </ul>
+                  {e.m.length > 0 && (
+                    <div className="ms">
+                      {e.m.map((mTag, mIdx) => (
+                        <b key={mIdx}>{mTag}</b>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="sh rv" style={{ marginTop: '12vh' }}>
+            <div>
+              <span className="mono">Growth</span>
+              <h2 style={{ fontSize: 'clamp(36px,4.6vw,68px)' }}>The journey so far</h2>
+            </div>
+          </div>
+
+          <div id="jr">
+            {JR.map(([year, desc], idx) => (
+              <div key={idx} className="jr rv">
+                <span className="mono">{year}</span>
+                <p>{desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+        </div>
+
         {/* ---------- RETROSPECTIVES ---------- */}
         <section className="band" id="retrospectives">
           <span className="mono rv">Retrospectives</span>
@@ -1052,102 +1153,6 @@ export default function App() {
               <i>04</i>
               <h3 className="s">Real-world impact</h3>
               <p>I build software meant to be used, maintained, and improved, not just demonstrated.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- EXPERIENCE & ACHIEVEMENTS ---------- */}
-        <section className="veil" id="exp">
-          <div className="sh rv">
-            <div>
-              <span className="mono">Experience &amp; achievements</span>
-              <h2>Where I've built things</h2>
-            </div>
-          </div>
-
-          <div id="ex">
-            {EXP.map((e, index) => (
-              <div key={index} className="ex rv">
-                <div className="pd">{e.p}</div>
-                <div>
-                  <h3>{e.t}</h3>
-                  <div className="og">{e.o}</div>
-                  <ul>
-                    {e.b.map((x, bIdx) => (
-                      <li key={bIdx}>{x}</li>
-                    ))}
-                  </ul>
-                  {e.m.length > 0 && (
-                    <div className="ms">
-                      {e.m.map((mTag, mIdx) => (
-                        <b key={mIdx}>{mTag}</b>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="sh rv" style={{ marginTop: '12vh' }}>
-            <div>
-              <span className="mono">Growth</span>
-              <h2 style={{ fontSize: 'clamp(36px,4.6vw,68px)' }}>The journey so far</h2>
-            </div>
-          </div>
-
-          <div id="jr">
-            {JR.map(([year, desc], idx) => (
-              <div key={idx} className="jr rv">
-                <span className="mono">{year}</span>
-                <p>{desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="two">
-            <div className="rv">
-              <div className="sh" style={{ marginBottom: '3vh' }}>
-                <div>
-                  <span className="mono">Skills &amp; technical coursework</span>
-                  <h2 style={{ fontSize: 'clamp(36px,4.4vw,64px)' }}>What I work with</h2>
-                </div>
-              </div>
-              <div className="sk" id="sk2">
-                {SK.map(([cat, items], idx) => (
-                  <div key={idx}>
-                    <span className="mono">{cat}</span>
-                    <p>{items}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="ed rv">
-              <span className="mono" style={{ color: 'var(--muted)' }}>Education</span>
-              <h3>B.Tech, Information Technology</h3>
-              <p>Graduating 2028</p>
-
-              <span className="mono" style={{ color: 'var(--muted)' }}>Working style</span>
-              <h3>Analytical, product-minded, collaborative</h3>
-              <div className="chips">
-                <span>Analytical</span>
-                <span>Product Thinking</span>
-                <span>Data-driven</span>
-                <span>Collaborative</span>
-                <span>Detail-oriented</span>
-              </div>
-
-              <span className="mono" style={{ color: 'var(--muted)' }}>Currently exploring</span>
-              <h3>Systems that scale</h3>
-              <ul className="exp-list">
-                <li>Backend Infrastructure</li>
-                <li>AI / ML Inference</li>
-                <li>Distributed Systems</li>
-                <li>System Design</li>
-                <li>Cloud &amp; DevOps Basics</li>
-                <li>High Availability Services</li>
-              </ul>
             </div>
           </div>
         </section>
