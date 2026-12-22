@@ -50,17 +50,12 @@ h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;margin:0;l
 .hero-proj-item:hover{opacity:.85;transform:translateX(3px)}
 .hero-proj-name{font:400 18px/1.2 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
 .hero-proj-metrics{font-size:11.5px;color:var(--hm)}
-/* Hero editorial identity card */
+/* Hero portrait */
 .hero-aside{justify-self:end;align-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:20px}
-.hp-card{position:relative;width:clamp(240px,23vw,310px);background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:10px 10px 14px;box-shadow:0 30px 70px -15px rgba(0,0,0,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.hp-card{position:relative;width:clamp(220px,21vw,290px);background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:10px;box-shadow:0 30px 70px -15px rgba(0,0,0,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
 .hp-card:hover{transform:translateY(-4px);box-shadow:0 40px 90px -20px rgba(0,0,0,.55)}
-.hp-img-box{width:100%;aspect-ratio:4/3.8;border-radius:16px;overflow:hidden;background:#1a232e;position:relative}
+.hp-img-box{width:100%;aspect-ratio:4/4.4;border-radius:18px;overflow:hidden;background:#1a232e;position:relative}
 .hp-img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;filter:saturate(.95) contrast(1.04)}
-.hp-id{padding:12px 6px 2px;display:flex;flex-direction:column;gap:10px}
-.hp-role{font-size:10.5px;letter-spacing:.06em;color:var(--muted);line-height:1.4}
-.hp-exploring{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px}
-.hp-exp-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.hp-exp-val{margin:0;font:400 17px/1.25 'Instrument Serif',Georgia,serif;color:var(--text);letter-spacing:-.01em}
 /* ---------- bands (transparent, atmosphere shows) */
 .band{position:relative;z-index:1;padding:20vh 4vw;color:var(--hi)}
 .band .mono{color:var(--hm)}
