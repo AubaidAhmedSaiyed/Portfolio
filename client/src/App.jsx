@@ -287,28 +287,6 @@ const PROJ = [
       ['Why design loading, empty and error states?', 'Live rate APIs fail and new users have no data. Those states are part of the product, not an afterthought.'],
       ['Why aria-live toasts and keyboard controls?', 'Screen readers only announce changes that are marked as live, and not everyone uses a mouse. Accessibility is part of being usable.']
     ]
-  },
-  {
-    id: 'tour',
-    n: 'Tour Companion',
-    sub: 'Travel booking ecosystem with a traveller site and an agency admin panel.',
-    img: '/projects/tour-companion.png',
-    ds: 'Travel booking ecosystem: tour discovery, validated reservations and an agency admin panel.',
-    pf: ['Dual-sided platform', 'PHP + MySQL'],
-    tg: ['PHP', 'MySQL', 'Backend'],
-    f: ['Systems', 'Backend'],
-    gh: GH + 'tour-companion',
-    mt: [['2', 'sides: travellers and agency'], ['PHP + MySQL', 'backend'], ['Server-side', 'validation on every booking']],
-    bt: [
-      'Tour browsing, discovery and booking with status tracking',
-      'User authentication with role-based access for users and admins',
-      'Admin dashboard for tours, bookings and content, plus an automated newsletter'
-    ],
-    un: [
-      ['Why validate on the server?', 'Checks in the browser can be bypassed. Booking rules have to be enforced where the data is written.'],
-      ['Why a separate admin side?', 'Travellers and agencies have different jobs. An admin panel lets the agency change tours and content without touching code.'],
-      ['Why a relational database?', 'Tours, bookings, users and subscriptions are linked records, which MySQL models and queries naturally.']
-    ]
   }
 ];
 
@@ -905,6 +883,23 @@ export default function App() {
               <a className="cta" href="#work">Selected work <span>↓</span></a>
               <span className="avail">Open to opportunities</span>
               <span className="mono" style={{ opacity: 0.85 }}>Backend · Systems · AI</span>
+            </div>
+            <div className="hero-proj">
+              <span className="mono hero-proj-lbl">Featured builds</span>
+              <div className="hero-proj-list">
+                {PROJ.slice(0, 3).map((p) => (
+                  <a
+                    key={p.id}
+                    className="hero-proj-item"
+                    href={p.demo || p.gh}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span className="hero-proj-name">{p.n} ↗</span>
+                    <span className="mono hero-proj-metrics">{p.pf.slice(0, 2).join(' · ')}</span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
           <div className="hero-aside">

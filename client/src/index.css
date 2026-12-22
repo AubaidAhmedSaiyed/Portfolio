@@ -42,6 +42,14 @@ h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;margin:0;l
 .hero .wx{justify-self:end;text-align:right;color:var(--hm);display:flex;flex-direction:column;gap:6px}
 .hero .wx b{font:400 28px 'Instrument Serif',serif;color:var(--hi);letter-spacing:-.01em}
 .avail{display:inline-flex;gap:8px;align-items:center;font-size:14px}.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:#58b36b;box-shadow:0 0 0 4px rgba(88,179,107,.2)}
+.hero-proj{margin-top:8px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);max-width:52ch}
+.hero-proj-lbl{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;opacity:.85}
+.hero-proj-list{display:flex;flex-direction:column;gap:8px}
+.hero-proj-item{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;text-decoration:none;padding:4px 0;color:var(--hi);border-bottom:1px solid rgba(255,255,255,.08);transition:opacity .2s,transform .2s}
+.hero-proj-item:last-child{border-bottom:none}
+.hero-proj-item:hover{opacity:.85;transform:translateX(3px)}
+.hero-proj-name{font:400 18px/1.2 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.hero-proj-metrics{font-size:11.5px;color:var(--hm)}
 /* Hero editorial identity card */
 .hero-aside{justify-self:end;align-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:20px}
 .hp-card{position:relative;width:clamp(240px,23vw,310px);background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:10px 10px 14px;box-shadow:0 30px 70px -15px rgba(0,0,0,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
