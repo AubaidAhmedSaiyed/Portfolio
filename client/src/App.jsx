@@ -179,7 +179,7 @@ const PROJ = [
     n: 'Pivot',
     sub: 'AI-powered database schema migration: capstone project, team of five.',
     ft: 1,
-    img: '/projects/image.png',
+    img: '/projects/pivot.jpg',
     ds: 'AI-powered database schema migration: converts a schema, explains every decision and shows what will break before you run it.',
     pf: ['Team of 5', '3 months', 'Rules + LLM + ML'],
     tg: ['AI & ML', 'Backend', 'Systems'],
