@@ -1089,22 +1089,6 @@ export default function App() {
               </div>
             ))}
           </div>
-
-          <div className="sh rv" style={{ marginTop: '12vh' }}>
-            <div>
-              <span className="mono">Growth</span>
-              <h2 style={{ fontSize: 'clamp(36px,4.6vw,68px)' }}>The journey so far</h2>
-            </div>
-          </div>
-
-          <div id="jr">
-            {JR.map(([year, desc], idx) => (
-              <div key={idx} className="jr rv">
-                <span className="mono">{year}</span>
-                <p>{desc}</p>
-              </div>
-            ))}
-          </div>
         </section>
         </div>
 
