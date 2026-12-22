@@ -882,7 +882,6 @@ export default function App() {
             <div className="row">
               <a className="cta" href="#work">Selected work <span>↓</span></a>
               <span className="avail">Open to opportunities</span>
-              <span className="mono" style={{ opacity: 0.85 }}>Backend · Systems · AI</span>
             </div>
             <div className="hero-proj">
               <span className="mono hero-proj-lbl">Featured builds</span>
