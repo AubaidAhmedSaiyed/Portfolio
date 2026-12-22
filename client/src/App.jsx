@@ -154,7 +154,7 @@ const PROJ = [
     n: 'HEED',
     sub: 'A runtime enforcement layer between an AI agent and its tools.',
     ft: 1,
-    img: '/projects/feedback-flow.png',
+    img: '/projects/heed.png',
     ds: 'A runtime enforcement layer between an AI agent and its tools: every action is allowed, escalated to a human, or blocked before it runs.',
     pf: ['60% vs 40% for static RBAC', '0.108 ms p95 decision', 'ALLOW · ASK · BLOCK'],
     tg: ['AI agents', 'Backend', 'Security'],
@@ -247,7 +247,7 @@ const PROJ = [
     id: 'harbor',
     n: 'Harborline',
     sub: 'Container congestion predictor and port operations optimiser, built at the IBM BoB hackathon.',
-    img: '/boat-ocean.png',
+    img: '/projects/harborline.jpg',
     ds: 'Container congestion predictor and port operations optimiser for five Indian ports, built for the IBM BoB AI Innovation Hackathon.',
     pf: ['Top 15 of 78 teams', '5 Indian ports', 'XGBoost + CP-SAT'],
     tg: ['AI & ML', 'Optimisation', 'Forecasting'],
@@ -540,10 +540,11 @@ export default function App() {
       return r.width > 0 && r.height > 0 ? r : null;
     };
     const navBox = boxOf('#nav');
+    const leftBox = boxOf('.hero .hero-left');
     const labelBox = boxOf('.hero .tl .mono');
     const h1Box = boxOf('.hero .tl h1');
     const subBox = boxOf('.hero .tl .sub');
-    const heroTextBoxes = [labelBox, h1Box, subBox].filter(Boolean);
+    const heroTextBoxes = [leftBox, labelBox, h1Box, subBox].filter(Boolean);
     const navSafeBottom = navBox ? navBox.bottom + pad : Math.max(96, Hh * 0.12);
     const heroSafeRight = heroTextBoxes.length
       ? Math.max(...heroTextBoxes.map((b) => b.right)) + pad
@@ -893,34 +894,32 @@ export default function App() {
             <main>
               {/* ---------- HERO ---------- */}
               <section className="hero" id="top">
-          <div className="tl">
-            <span className="mono">Software Engineer · Backend &amp; AI</span>
+          <div className="hero-left">
+            <div className="tl">
+              <span className="mono">Software Engineer · Backend &amp; AI</span>
+            </div>
+            <p className="lead">
+              Software engineer focused on backend infrastructure, distributed systems, and AI/ML, building systems that scale without losing their human purpose.
+            </p>
+            <div className="row">
+              <a className="cta" href="#work">Selected work <span>↓</span></a>
+              <span className="avail">Open to opportunities</span>
+              <span className="mono" style={{ opacity: 0.85 }}>Backend · Systems · AI</span>
+            </div>
           </div>
-          <div className="bt">
-            <div>
-              <p className="lead">
-                Software engineer focused on backend infrastructure, distributed systems, and AI/ML, building systems that scale without losing their human purpose.
-              </p>
-              <div className="row">
-                <a className="cta" href="#work">Selected work <span>↓</span></a>
-                <span className="avail">Open to opportunities</span>
-                <span className="mono" style={{ opacity: 0.85 }}>Backend · Systems · AI</span>
+          <div className="hero-aside">
+            <div className="hp-card">
+              <div className="hp-img-box">
+                <img src="/photo.jpg" alt="Aubaid Ahmed Saiyed" className="hp-img" />
+              </div>
+              <div className="hp-meta">
+                <b>Aubaid Ahmed</b>
+                <span className="mono">Software Engineer</span>
               </div>
             </div>
-            <div className="hero-aside">
-              <div className="hp-card">
-                <div className="hp-img-box">
-                  <img src="/photo.jpg" alt="Aubaid Ahmed Saiyed" className="hp-img" />
-                </div>
-                <div className="hp-meta">
-                  <b>Aubaid Ahmed</b>
-                  <span className="mono">Software Engineer</span>
-                </div>
-              </div>
-              <div className="wx">
-                <span className="mono" id="wxl">{localTimeStr}</span>
-                <b id="wxp">{phaseStr}</b>
-              </div>
+            <div className="wx">
+              <span className="mono" id="wxl">{localTimeStr}</span>
+              <b id="wxp">{phaseStr}</b>
             </div>
           </div>
         </section>
