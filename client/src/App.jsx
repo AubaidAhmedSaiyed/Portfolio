@@ -912,10 +912,6 @@ export default function App() {
               <div className="hp-img-box">
                 <img src="/photo.jpg" alt="Aubaid Ahmed Saiyed" className="hp-img" />
               </div>
-              <div className="hp-meta">
-                <b>Aubaid Ahmed</b>
-                <span className="mono">Software Engineer</span>
-              </div>
             </div>
             <div className="wx">
               <span className="mono" id="wxl">{localTimeStr}</span>
